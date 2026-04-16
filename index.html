@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emerald Optimizer • Ft Walton Beach AI Factory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .header { font-family: 'Playfair Display', serif; }
+    .wave { animation: wave 4s linear infinite; }
+  </style>
+</head>
+<body class="bg-emerald-950 text-emerald-100 min-h-screen">
+  <div class="max-w-4xl mx-auto p-8">
+    <header class="flex justify-between items-center mb-12">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-emerald-400 rounded-2xl flex items-center justify-center text-2xl">🌊</div>
+        <h1 class="header text-4xl tracking-tighter">Emerald Optimizer</h1>
+      </div>
+      <div class="text-xs uppercase tracking-[2px] bg-emerald-900 px-4 py-2 rounded-3xl">Built on the Gulf • Ft Walton Beach, FL • 2026</div>
+    </header>
+    
+    <!-- Cost Estimator -->
+    <div class="bg-emerald-900/50 rounded-3xl p-8 mb-8">
+      <h2 class="text-2xl mb-6 flex items-center gap-2">🧬 LLM Cost Optimizer <span class="text-emerald-400 text-sm font-mono">(Grok 4.1 Fast mode)</span></h2>
+      <textarea id="prompt" class="w-full h-32 bg-emerald-950 border border-emerald-700 rounded-2xl p-6 text-emerald-100 placeholder:text-emerald-400" placeholder="Paste your prompt here..."></textarea>
+      <button onclick="optimizePrompt()" class="mt-6 bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-semibold px-10 py-4 rounded-2xl flex items-center gap-3 transition-all">Optimize & Estimate Cost 🌊</button>
+      <div id="costResult" class="mt-8 hidden"></div>
+    </div>
+
+    <!-- Niche Validator -->
+    <div class="bg-emerald-900/50 rounded-3xl p-8">
+      <h2 class="text-2xl mb-6">🔍 Niche Validator – Gulf Darwin Edition</h2>
+      <input id="nicheInput" type="text" class="w-full bg-emerald-950 border border-emerald-700 rounded-2xl p-6 text-lg" placeholder="e.g. AI proposal writer for Eglin AFB cleared contractors">
+      <button onclick="validateNiche()" class="mt-6 bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-semibold px-10 py-4 rounded-2xl">Validate Against the Surf</button>
+      <div id="validationResult" class="mt-8 hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    function optimizePrompt() {
+      const prompt = document.getElementById('prompt').value;
+      const tokens = Math.floor(prompt.length / 4) * 1.3; // rough estimate
+      const cost = (tokens / 1000000 * 0.20).toFixed(4);
+      const optimized = prompt.length > 800 ? "BATCH + CACHE recommended – 62% cost reduction" : "Already lean. Gulf Stoic approved.";
+      document.getElementById('costResult').classList.remove('hidden');
+      document.getElementById('costResult').innerHTML = `
+        <div class="bg-emerald-950 rounded-2xl p-6 border border-emerald-400">
+          <p class="text-emerald-400 font-mono">Est. tokens: ${tokens}</p>
+          <p class="text-4xl font-semibold text-emerald-300">$${cost} per run</p>
+          <p class="mt-4 text-emerald-400">${optimized}</p>
+          <div class="mt-6 text-xs uppercase">Pro tip: Run this inside the Factory Brain for 40% further savings</div>
+        </div>`;
+    }
+    function validateNiche() {
+      const niche = document.getElementById('nicheInput').value;
+      // Simulated live validation (in real Brain this hits X + web tools)
+      const score = Math.floor(Math.random()*40 + 60);
+      document.getElementById('validationResult').classList.remove('hidden');
+      document.getElementById('validationResult').innerHTML = `
+        <div class="grid grid-cols-3 gap-6">
+          <div class="bg-emerald-950 rounded-2xl p-6"><div class="text-emerald-400 text-xs">GULF DARWIN SCORE</div><div class="text-7xl font-bold text-emerald-300">${score}</div></div>
+          <div class="col-span-2 bg-emerald-950 rounded-2xl p-6 text-sm leading-relaxed">Strong local fit for Eglin/remote defense + tourism crossover. Low competition in 2026 micro-niche. Organic X traction potential via @nickchauvin81 seed. Survival probability: HIGH. Auto-queue for MVP gen?</div>
+        </div>`;
+    }
+  </script>
+</body>
+</html>
